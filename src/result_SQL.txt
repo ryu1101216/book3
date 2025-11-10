@@ -1,0 +1,28 @@
+SELECT
+  CONCAT('第',RACE_NO,'回') AS 回,
+  RACE_DAY AS 開催日,
+  RACE_NAME AS レース名,
+  GRADE AS グレード,
+  COURSE_NAME AS 競馬場,
+  CASE
+    WHEN r.COURSE_TYPE  = 'S' THEN '芝'
+    ELSE 'ダート'
+  END AS コース,
+  LENGTH AS 距離,
+  CASE
+    WHEN r.SEX = 'A' THEN '混合'
+    WHEN r.SEX = 'M' THEN '牡'
+    ELSE '牝'
+  END AS 条件,
+  HORSE_NAME AS 優勝馬,
+  HAIR_COLER_NAME AS 毛色
+ FROM RESULT AS s
+ INNER JOIN horse AS h
+  ON s.HORSE_ID = h.HORSE_ID
+ INNER JOIN RACE AS r
+  ON s.RACE_ID = r.RACE_ID
+ INNER JOIN course AS c
+  ON r.COURSE_ID = c.COURSE_ID
+ INNER JOIN HAIR_COLER AS i
+  ON h.HAIR_COLER= i.HAIR_COLER
+ ORDER BY h.HORSE_ID,RACE_DAY
